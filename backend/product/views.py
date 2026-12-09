@@ -45,7 +45,7 @@ class CreateOrShowProductView(generics.ListCreateAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
     authentication_classes = [authentication.SessionAuthentication]
-    permission_classes = [permissions.IsAuthenticatedOrReadOnly] # per-mission
+    permission_classes = [permissions.DjangoModelPermissions] # per-mission
     
 # Mixins are reusable classes that each add one action (list, create, retrieve, update, destroy) to a view, 
 # and are combined with GenericAPIView to avoid rewriting the same code.  
