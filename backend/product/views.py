@@ -8,11 +8,11 @@ from rest_framework.decorators import api_view
 
 # Create your views here.
 
-@api_view(['GET'])
+@api_view(['POST'])
 def api_view(request):
-    query = Product.objects.all().order_by('?').first()
-    data = {}
-    if query:
-        # data = model_to_dict(query, fields=('name', 'price', 'get_discount')) # Limite de model model_to_dict
-        data = ProductSerializer(query).data
-    return Response(data)
+    serialiser = ProductSerializer(data=request.data)
+    if serialiser.is_valid():
+        serialiser.save()
+        return Response(serialiser.data, status=201)
+    else:
+        return Response({'details':'invalid data'}, status=400)
