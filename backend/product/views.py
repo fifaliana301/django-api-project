@@ -4,7 +4,7 @@ from .serializer import ProductSerializer
 from .models import Product
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
-from rest_framework import generics
+from rest_framework import mixins, generics
 
 #Here we use base view django rest framework
 # Detail view
@@ -39,3 +39,31 @@ class ListProductView(generics.ListAPIView):
     def get_queryset(self):
         return super().get_queryset().filter(name='Raisin')
     
+# Mixins are reusable classes that each add one action (list, create, retrieve, update, destroy) to a view, 
+# and are combined with GenericAPIView to avoid rewriting the same code.
+
+class ProductMixinsView(
+    mixins.CreateModelMixin, 
+    mixins.UpdateModelMixin, 
+    mixins.DestroyModelMixin, 
+    mixins.ListModelMixin, 
+    mixins.RetrieveModelMixin,
+    generics.GenericAPIView):
+    
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+    
+    def get(self, request, *args, **kwargs):
+        pk = kwargs.get('pk')
+        if pk is not None:
+            return self.retrieve(request, *args, **kwargs)   # détail d'un produit
+        return self.list(request, *args, **kwargs)           # liste des produits
+
+    def post(self, request, *args, **kwargs):
+        return self.create(request, *args, **kwargs)
+
+    def put(self, request, *args, **kwargs):
+        return self.update(request, *args, **kwargs)
+
+    def delete(self, request, *args, **kwargs):
+        return self.destroy(request, *args, **kwargs)
