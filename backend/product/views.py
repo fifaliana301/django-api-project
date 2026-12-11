@@ -1,5 +1,7 @@
 from django.shortcuts import render
 
+from .perimission import IsStaffPermission
+
 from .serializer import ProductSerializer
 from .models import Product
 from rest_framework.response import Response
@@ -44,8 +46,7 @@ class CreateOrShowProductView(generics.ListCreateAPIView):
     # or We can use ListCreateAPIView
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
-    authentication_classes = [authentication.SessionAuthentication]
-    permission_classes = [permissions.DjangoModelPermissions] # per-mission
+    permission_classes = [permissions.IsAdminUser , IsStaffPermission] # per-mission
     
 # Mixins are reusable classes that each add one action (list, create, retrieve, update, destroy) to a view, 
 # and are combined with GenericAPIView to avoid rewriting the same code.  
